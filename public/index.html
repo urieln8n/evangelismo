@@ -84,9 +84,17 @@
   .facts { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
   .land-sec { margin-top: 38px; }
   .land-sec h2 { margin-bottom: 10px; }
-  .intro { white-space: pre-line; color: var(--ink-2); }
+  .intro { white-space: pre-line; color: var(--ink-2); font-size: 1.05rem; line-height: 1.65; padding-left: 18px; border-left: 3px solid var(--accent); }
+  .pin-head { text-align: center; padding: 22px 0 20px; }
+  .pin-head .mark { margin: 0 auto 16px; }
+  .pin-head p { margin-top: 8px; }
+  .land-top { margin-bottom: 16px; }
+  .land-foot { margin: 46px 0 10px; text-align: center; color: var(--muted); font-size: .88rem; }
+  .land-foot .btn { margin-top: 12px; }
   .toc { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
-  .toc > li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .toc > li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
+  .toc > li > * { grid-column: 2; }
+  .toc .mn { grid-column: 1; grid-row: 1 / span 3; font: 800 2rem 'Bricolage Grotesque', sans-serif; color: var(--accent); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .toc h3 { font-size: 1.05rem; }
   .toc h3 small { display: block; font: 600 .78rem Inter, sans-serif; color: var(--gold-ink); letter-spacing: .02em; margin-bottom: 3px; }
   .toc ol { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 7px; }
@@ -184,7 +192,11 @@
   <!-- Portada pública: entrada con PIN, bienvenida, índice y testimonios -->
   <section id="v-login" class="hidden">
     <div class="narrow">
-      <section class="hero" style="margin-top:6px">
+      <header class="topbar land-top">
+        <a class="brand" href="#/"><span class="mark"><i data-ic="book"></i></span><span data-s="academy_name"></span></a>
+        <a href="#/entrar" class="btn ghost sm" style="flex:none"><i data-ic="lock"></i> Acceder</a>
+      </header>
+      <section class="hero">
         <div class="ph"></div>
         <div class="tag">Formación online · vídeo y audio</div>
         <h1 data-s="academy_name">Escuela de Evangelismo</h1>
@@ -195,20 +207,10 @@
         <p class="hero-sub" data-s="welcome"></p>
         <div class="pills" id="facts"></div>
         <div class="hero-cta">
-          <a href="#apuntate" class="btn">Quiero apuntarme</a>
-          <a href="#indice" class="btn glass">Ver el temario</a>
+          <a href="#/" data-goto="indice" class="btn">Ver el temario</a>
+          <a href="#/" data-goto="apuntate" class="btn glass">Quiero apuntarme</a>
         </div>
       </section>
-      <div style="height:16px"></div>
-      <form id="f-login" class="card stack" autocomplete="off" novalidate>
-        <div>
-          <label for="pin">¿Ya eres alumno? Entra con tu PIN</label>
-          <input id="pin" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="······" autocomplete="one-time-code" enterkeyhint="go" aria-describedby="pin-err" required>
-          <div id="pin-err" class="field-error" aria-live="polite"></div>
-        </div>
-        <button class="btn block" type="submit"><i data-ic="lock"></i> Entrar a mis clases</button>
-        <a href="#apuntate" class="small center" style="display:block">¿Aún no tienes PIN? Apúntate aquí</a>
-      </form>
     </div>
 
     <section class="land-sec narrow" id="bienvenida" aria-labelledby="t-bienv">
@@ -268,6 +270,30 @@
       </div>
       <a id="wa-pay" class="btn gold block" target="_blank" rel="noopener"><i data-ic="chat"></i> Ya he pagado, avisar</a>
     </section>
+    <footer class="land-foot narrow">
+      <div>¿Ya eres alumno?</div>
+      <a href="#/entrar" class="btn ghost"><i data-ic="lock"></i> Acceso alumnos</a>
+      <div style="margin-top:18px" data-s="academy_name"></div>
+    </footer>
+  </section>
+
+  <!-- Acceso alumnos (pantalla aparte) -->
+  <section id="v-pin" class="hidden narrow">
+    <a href="#/" class="back"><i data-ic="left"></i> Volver a la presentación</a>
+    <div class="pin-head">
+      <div class="mark lg"><i data-ic="lock"></i></div>
+      <h1>Acceso alumnos</h1>
+      <p class="muted">Entra con el PIN personal que recibiste por WhatsApp.</p>
+    </div>
+      <form id="f-login" class="card stack" autocomplete="off" novalidate>
+        <div>
+          <label for="pin">Escribe tu PIN de 6 números</label>
+          <input id="pin" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="······" autocomplete="one-time-code" enterkeyhint="go" aria-describedby="pin-err" required>
+          <div id="pin-err" class="field-error" aria-live="polite"></div>
+        </div>
+        <button class="btn block" type="submit"><i data-ic="lock"></i> Entrar a mis clases</button>
+        <a href="#/" data-goto="apuntate" class="small center" style="display:block">¿Aún no tienes PIN? Mira cómo apuntarte</a>
+      </form>
   </section>
 
   <!-- Lista de clases -->
@@ -326,7 +352,7 @@ const isAudio = (l) => String(l.media_type || '').startsWith('audio/');
 const playable = () => flat.filter((x) => x.has_video);
 
 function show(id) {
-  for (const s of ['v-loading', 'v-login', 'v-home', 'v-player']) {
+  for (const s of ['v-loading', 'v-login', 'v-pin', 'v-home', 'v-player']) {
     const el = $('#' + s);
     const on = s === id;
     if (on && el.classList.contains('hidden')) { el.classList.remove('view-enter'); void el.offsetWidth; el.classList.add('view-enter'); }
@@ -358,7 +384,7 @@ async function boot() {
       const home = await api('/api/public/home').catch(() => ({ settings: {}, modules: [], testimonials: [] }));
       applySettings(home.settings);
       renderLanding(home);
-      show('v-login');
+      routePublic();
     } else {
       $('#v-loading').innerHTML = `<div class="card center stack narrow"><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Reintentar</button></div>`;
     }
@@ -396,6 +422,7 @@ function renderLanding(home) {
   $('#ind-sum').textContent = `${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'} y ${total} ${total === 1 ? 'clase' : 'clases'}. Las clases se desbloquean con tu PIN.`;
   let n = 0;
   $('#toc').innerHTML = mods.map((m, i) => `<li>
+      <span class="mn">${String(i + 1).padStart(2, '0')}</span>
       <h3><small>Módulo ${i + 1}</small>${esc(m.title.replace(/^m[óo]dulo\s*\d+\s*[·:.-]\s*/i, ''))}</h3>
       ${m.description ? `<p class="muted small" style="margin-top:4px">${esc(m.description)}</p>` : ''}
       <ol>${m.lessons.map((l) => `<li><span class="k">${kindLabel(l)}</span><span><span class="num">${++n}.</span> ${esc(l.title)}${l.has_video ? '' : ' <span class="muted small">(próximamente)</span>'}</span></li>`).join('')}</ol>
@@ -542,7 +569,17 @@ $('#logout').onclick = async () => {
   await api('/api/logout', { method: 'POST' }).catch(() => {});
   me = null; history.replaceState(null, '', '/'); boot();
 };
-window.addEventListener('hashchange', () => { if (me) render(); });
+function routePublic() {
+  if (location.hash === '#/entrar') { show('v-pin'); setTimeout(() => $('#pin').focus(), 60); }
+  else show('v-login');
+}
+window.addEventListener('hashchange', () => { if (me) render(); else if ($('#v-loading').classList.contains('hidden')) routePublic(); });
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-goto]'); if (!g) return;
+  e.preventDefault();
+  const go = () => document.getElementById(g.dataset.goto)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!$('#v-login').classList.contains('hidden')) go(); else { history.pushState(null, '', '#/'); show('v-login'); setTimeout(go, 80); }
+});
 window.addEventListener('pagehide', () => saveProgress());
 boot();
 </script>
