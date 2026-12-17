@@ -1,0 +1,2 @@
+ADMIN_PASSWORD=pon-aqui-una-contraseña
+SECRET_KEY=pon-aqui-una-cadena-larga-y-aleatoria

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escuela de Evangelismo</title>
+<meta name="description" content="Clases en vídeo y audio para aprender a compartir el Evangelio.">
+<meta name="theme-color" content="#f6f2ea">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Evangelismo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* Entrada */
+  .login-head { text-align: center; padding: 34px 0 22px; }
+  .login-head .mark { margin: 0 auto 18px; }
+  .login-head p { color: var(--muted); margin-top: 10px; max-width: 34ch; margin-inline: auto; }
+  .pay-line { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .pay-line:last-of-type { border-bottom: 0; }
+  .pay-line .lbl { color: var(--muted); font-size: .9rem; }
+  .pay-line .val { font-weight: 600; font-variant-numeric: tabular-nums; word-break: break-all; text-align: right; display: flex; align-items: center; gap: 8px; }
+  .copy { appearance: none; border: 0; background: var(--accent-soft); color: var(--accent); width: 32px; height: 32px; border-radius: 9px; display: inline-grid; place-items: center; cursor: pointer; flex: none; touch-action: manipulation; }
+  .copy:active { transform: scale(.92); }
+
+  .facts { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .land-sec { margin-top: 38px; }
+  .land-sec h2 { margin-bottom: 10px; }
+  .intro { white-space: pre-line; color: var(--ink-2); }
+  .toc { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px; }
+  .toc > li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .toc h3 { font-size: 1.05rem; }
+  .toc h3 small { display: block; font: 600 .78rem Inter, sans-serif; color: var(--gold-ink); letter-spacing: .02em; margin-bottom: 3px; }
+  .toc ol { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 7px; }
+  .toc ol li { display: flex; gap: 10px; align-items: baseline; color: var(--ink-2); font-size: .94rem; }
+  .toc ol li .k { color: var(--muted); flex: none; display: inline-flex; }
+  .toc ol li .k .i { width: 15px; height: 15px; }
+  .quotes { display: grid; gap: 12px; margin-top: 6px; }
+  .quote { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; position: relative; }
+  .quote p { font-family: Fraunces, Georgia, serif; font-size: 1.04rem; line-height: 1.5; color: var(--ink); }
+  .quote p::before { content: '«'; color: var(--gold); margin-right: 2px; }
+  .quote p::after { content: '»'; color: var(--gold); margin-left: 2px; }
+  .quote footer { margin-top: 10px; font-size: .86rem; color: var(--muted); }
+  .quote footer b { color: var(--ink); font-weight: 600; }
+  .welcome-card { margin-top: 22px; }
+  .welcome-card p { white-space: pre-line; color: var(--ink-2); }
+  .jump { display: flex; gap: 8px; overflow-x: auto; margin: 22px -18px 0; padding: 2px 18px 4px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a { flex: none; text-decoration: none; font-size: .86rem; font-weight: 600; color: var(--ink-2); background: var(--card); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+  .jump a .num { color: var(--muted); margin-right: 4px; }
+
+  /* Inicio */
+  .hello p { color: var(--muted); margin-top: 6px; }
+  .resume { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; font: inherit; color: var(--accent-ink); cursor: pointer;
+    background: var(--accent); border: 0; border-radius: var(--radius); padding: 18px 18px 18px 20px; box-shadow: var(--shadow-lift); margin-top: 22px;
+    touch-action: manipulation; transition: transform 140ms var(--ease); }
+  .resume:active { transform: scale(.985); }
+  .resume .play { width: 48px; height: 48px; border-radius: 50%; background: var(--gold-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .resume .play .i { width: 20px; height: 20px; margin-left: 3px; }
+  .resume small { display: block; color: #cfe0d6; font-size: .8rem; font-weight: 500; }
+  .resume b { display: block; font-size: 1.05rem; margin-top: 2px; }
+  .progress { margin-top: 18px; }
+  .progress .row { font-size: .88rem; }
+  .module { margin-top: 30px; }
+  .module > header { margin-bottom: 12px; }
+  .module > header p { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+  .lessons { display: grid; gap: 8px; }
+  .lesson { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 13px 14px; cursor: pointer; font: inherit; color: inherit; touch-action: manipulation;
+    transition: border-color 150ms, transform 120ms var(--ease), box-shadow 150ms; }
+  .lesson:active:not(:disabled) { transform: scale(.985); }
+  .lesson:disabled { cursor: default; background: transparent; border-style: dashed; }
+  .lesson .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+    background: var(--accent-soft); color: var(--accent); flex: none; font-variant-numeric: tabular-nums; }
+  .lesson.done .n { background: var(--accent); color: #fff; }
+  .lesson:disabled .n { background: #eee8dc; color: var(--muted); }
+  .lesson .t { flex: 1; min-width: 0; }
+  .lesson .t b { display: block; font-weight: 600; line-height: 1.35; }
+  .lesson .t small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+  .lesson .t small .i { width: 14px; height: 14px; }
+  @media (hover: hover) and (pointer: fine) { .lesson:hover:not(:disabled) { border-color: var(--accent); box-shadow: var(--shadow); } }
+
+  /* Reproductor */
+  .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; color: var(--ink-2); padding: 8px 0; margin-bottom: 10px; }
+  video { width: 100%; border-radius: var(--radius); background: #000; aspect-ratio: 16/9; display: block; box-shadow: var(--shadow-lift); }
+  .audio-card { border-radius: var(--radius); padding: 34px 22px 24px; background: radial-gradient(120% 90% at 20% 0%, #3d7259 0%, #2f5a45 45%, #1f3d2f 100%);
+    color: #fff; box-shadow: var(--shadow-lift); text-align: center; }
+  .audio-card .disc { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; background: rgba(246,234,214,.12); border: 1px solid rgba(246,234,214,.25);
+    display: grid; place-items: center; color: var(--gold-soft); }
+  .audio-card .disc .i { width: 38px; height: 38px; stroke-width: 1.6; }
+  .audio-card.playing .disc { animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.06); background: rgba(246,234,214,.2); } }
+  .audio-card .lbl { color: #cfe0d6; font-size: .85rem; }
+  .audio-card audio { width: 100%; margin-top: 18px; }
+  .lesson-info { margin-top: 20px; }
+  .lesson-info .meta { color: var(--muted); font-size: .88rem; margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .notes { margin-top: 18px; white-space: pre-line; color: var(--ink-2); max-width: 68ch; }
+  .notes:empty { display: none; }
+  .player-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .player-nav .full { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <div id="v-loading" class="loader"><div class="spinner" role="status" aria-label="Cargando"></div></div>
+
+  <!-- Portada pública: entrada con PIN, bienvenida, índice y testimonios -->
+  <section id="v-login" class="hidden">
+    <div class="narrow">
+      <div class="login-head">
+        <div class="mark lg"><i data-ic="book"></i></div>
+        <h1 data-s="academy_name">Escuela de Evangelismo</h1>
+        <p data-s="welcome"></p>
+        <div class="facts" id="facts"></div>
+      </div>
+      <form id="f-login" class="card stack" autocomplete="off" novalidate>
+        <div>
+          <label for="pin">¿Ya eres alumno? Entra con tu PIN</label>
+          <input id="pin" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="······" autocomplete="one-time-code" enterkeyhint="go" aria-describedby="pin-err" required>
+          <div id="pin-err" class="field-error" aria-live="polite"></div>
+        </div>
+        <button class="btn block" type="submit"><i data-ic="lock"></i> Entrar a mis clases</button>
+        <a href="#apuntate" class="small center" style="display:block">¿Aún no tienes PIN? Apúntate aquí</a>
+      </form>
+    </div>
+
+    <section class="land-sec narrow" id="bienvenida" aria-labelledby="t-bienv">
+      <h2 id="t-bienv">Bienvenido al curso</h2>
+      <p class="intro" id="intro"></p>
+    </section>
+
+    <section class="land-sec narrow" id="indice" aria-labelledby="t-ind">
+      <h2 id="t-ind">Qué vas a encontrar dentro</h2>
+      <p class="muted small" id="ind-sum"></p>
+      <ol class="toc" id="toc"></ol>
+    </section>
+
+    <section class="land-sec narrow hidden" id="testimonios" aria-labelledby="t-test">
+      <h2 id="t-test">Testimonios</h2>
+      <div class="quotes" id="quotes"></div>
+    </section>
+
+    <section class="card stack narrow land-sec" id="apuntate" aria-labelledby="pay-title" style="margin-top:34px">
+      <h2 id="pay-title">Cómo apuntarte</h2>
+      <p class="muted small">Haz el pago por Bizum o transferencia y avísanos. En cuanto se confirme, te enviamos tu PIN personal por WhatsApp.</p>
+      <div>
+        <div class="pay-line"><span class="lbl">Precio</span><span class="val" data-s="price"></span></div>
+        <div class="pay-line"><span class="lbl">Bizum</span><span class="val"><span data-s="bizum"></span><button type="button" class="copy" data-copy="bizum" aria-label="Copiar número de Bizum"><i data-ic="copy"></i></button></span></div>
+        <div class="pay-line"><span class="lbl">IBAN</span><span class="val"><span data-s="iban"></span><button type="button" class="copy" data-copy="iban" aria-label="Copiar IBAN"><i data-ic="copy"></i></button></span></div>
+        <div class="pay-line"><span class="lbl">Titular</span><span class="val" data-s="holder"></span></div>
+        <div class="pay-line"><span class="lbl">Concepto</span><span class="val">Curso + tu nombre</span></div>
+      </div>
+      <a id="wa-pay" class="btn gold block" target="_blank" rel="noopener"><i data-ic="chat"></i> Ya he pagado, avisar</a>
+    </section>
+  </section>
+
+  <!-- Lista de clases -->
+  <section id="v-home" class="hidden">
+    <div class="topbar">
+      <a class="brand" href="#/"><span class="mark"><i data-ic="book"></i></span><span data-s="academy_name"></span></a>
+      <button id="logout" class="btn ghost sm"><i data-ic="logout"></i> Salir</button>
+    </div>
+    <div class="hello">
+      <h1 id="hello">Hola</h1>
+      <p id="hello-sub"></p>
+    </div>
+    <button id="resume" class="resume hidden" type="button">
+      <span class="play"><i data-ic="play" class="fill"></i></span>
+      <span class="grow"><small id="resume-lbl">Continuar</small><b id="resume-title"></b></span>
+      <i data-ic="right"></i>
+    </button>
+    <details class="card welcome-card" id="welcome-card">
+      <summary style="cursor:pointer;font-weight:600">Bienvenida al curso</summary>
+      <p id="home-intro" style="margin-top:10px"></p>
+    </details>
+    <div class="progress">
+      <div class="row between"><b>Tu avance</b><span id="prog-txt" class="muted num"></span></div>
+      <div class="bar" style="margin-top:8px" role="progressbar" aria-label="Avance del curso" id="prog-wrap"><span id="prog-bar" style="width:0"></span></div>
+    </div>
+    <nav class="jump" id="jump" aria-label="Índice de módulos"></nav>
+    <div id="modules"></div>
+  </section>
+
+  <!-- Reproductor -->
+  <section id="v-player" class="hidden">
+    <a href="#/" class="back"><i data-ic="left"></i> Todas las clases</a>
+    <video id="video" class="hidden" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture oncontextmenu="return false"></video>
+    <div id="audio-box" class="audio-card hidden">
+      <div class="disc"><i data-ic="headphones"></i></div>
+      <div class="lbl">Clase en audio</div>
+      <audio id="audio" controls preload="metadata" controlslist="nodownload" oncontextmenu="return false"></audio>
+    </div>
+    <div class="lesson-info">
+      <h2 id="p-title" style="font-size:1.6rem"></h2>
+      <div class="meta" id="p-meta"></div>
+      <p id="p-desc" class="notes"></p>
+      <div class="player-nav">
+        <button id="p-prev" class="btn ghost"><i data-ic="left"></i> Anterior</button>
+        <button id="p-next" class="btn">Siguiente <i data-ic="right"></i></button>
+        <button id="p-done" class="btn ghost full"><i data-ic="check"></i> Marcar como vista</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/common.js"></script>
+<script>
+let me = null, flat = [], current = null, lastSave = 0, settings = {};
+const videoEl = $('#video'), audioEl = $('#audio');
+let media = videoEl;
+const isAudio = (l) => String(l.media_type || '').startsWith('audio/');
+const playable = () => flat.filter((x) => x.has_video);
+
+function show(id) {
+  for (const s of ['v-loading', 'v-login', 'v-home', 'v-player']) {
+    const el = $('#' + s);
+    const on = s === id;
+    if (on && el.classList.contains('hidden')) { el.classList.remove('view-enter'); void el.offsetWidth; el.classList.add('view-enter'); }
+    el.classList.toggle('hidden', !on);
+  }
+  window.scrollTo(0, 0);
+}
+function applySettings(s) {
+  settings = s || {};
+  document.querySelectorAll('[data-s]').forEach((el) => { el.textContent = settings[el.dataset.s] || ''; });
+  document.title = settings.academy_name || 'Escuela de Evangelismo';
+  const msg = `Hola, he pagado el curso de ${settings.academy_name}. Mi nombre es: `;
+  $('#wa-pay').href = `https://wa.me/${waNumber(settings.whatsapp)}?text=${encodeURIComponent(msg)}`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (b) copyText(String(settings[b.dataset.copy] || '').replace(/\s/g, ''), b.dataset.copy === 'iban' ? 'IBAN copiado' : 'Número copiado');
+});
+
+async function boot() {
+  try {
+    me = await api('/api/me');
+    applySettings(me.settings);
+    let n = 0;
+    flat = me.modules.flatMap((m) => m.lessons.map((l) => ({ ...l, moduleTitle: m.title, n: ++n })));
+    render();
+  } catch (e) {
+    if (e.status === 401) {
+      const home = await api('/api/public/home').catch(() => ({ settings: {}, modules: [], testimonials: [] }));
+      applySettings(home.settings);
+      renderLanding(home);
+      show('v-login');
+    } else {
+      $('#v-loading').innerHTML = `<div class="card center stack narrow"><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Reintentar</button></div>`;
+    }
+  }
+}
+
+function kindLabel(l) {
+  return !l.has_video ? `${ic('lock')}` : String(l.media_type || '').startsWith('audio/') ? ic('headphones') : ic('video');
+}
+function renderLanding(home) {
+  $('#intro').textContent = settings.intro || '';
+  $('#bienvenida').classList.toggle('hidden', !settings.intro);
+  const mods = home.modules || [];
+  const total = mods.reduce((a, m) => a + m.lessons.length, 0);
+  const vids = mods.reduce((a, m) => a + m.lessons.filter((l) => l.has_video && !String(l.media_type || '').startsWith('audio/')).length, 0);
+  const auds = mods.reduce((a, m) => a + m.lessons.filter((l) => String(l.media_type || '').startsWith('audio/')).length, 0);
+  $('#facts').innerHTML = total ? [
+    `<span class="chip">${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'}</span>`,
+    `<span class="chip">${total} ${total === 1 ? 'clase' : 'clases'}</span>`,
+    vids ? `<span class="chip">${ic('video')} Vídeo</span>` : '', auds ? `<span class="chip">${ic('headphones')} Audio</span>` : '',
+  ].join('') : '';
+  $('#indice').classList.toggle('hidden', !mods.length);
+  $('#ind-sum').textContent = `${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'} y ${total} ${total === 1 ? 'clase' : 'clases'}. Las clases se desbloquean con tu PIN.`;
+  let n = 0;
+  $('#toc').innerHTML = mods.map((m, i) => `<li>
+      <h3><small>Módulo ${i + 1}</small>${esc(m.title.replace(/^m[óo]dulo\s*\d+\s*[·:.-]\s*/i, ''))}</h3>
+      ${m.description ? `<p class="muted small" style="margin-top:4px">${esc(m.description)}</p>` : ''}
+      <ol>${m.lessons.map((l) => `<li><span class="k">${kindLabel(l)}</span><span><span class="num">${++n}.</span> ${esc(l.title)}${l.has_video ? '' : ' <span class="muted small">(próximamente)</span>'}</span></li>`).join('')}</ol>
+    </li>`).join('');
+  const t = home.testimonials || [];
+  $('#testimonios').classList.toggle('hidden', !t.length);
+  $('#quotes').innerHTML = t.map((q) => `<figure class="quote" style="margin:0"><p>${esc(q.text)}</p>
+    <footer><b>${esc(q.name)}</b>${q.role ? ` · ${esc(q.role)}` : ''}</footer></figure>`).join('');
+}
+
+function render() {
+  const id = Number((location.hash.match(/^#\/clase\/(\d+)/) || [])[1]);
+  if (id) return openLesson(id);
+  saveProgress();
+  for (const el of [videoEl, audioEl]) { el.pause(); el.removeAttribute('src'); el.load(); }
+  current = null;
+  renderHome(); show('v-home');
+}
+
+function renderHome() {
+  const first = me.student.name.trim().split(/\s+/)[0];
+  $('#hello').textContent = `Hola, ${first}`;
+  const list = playable();
+  const done = list.filter((l) => l.completed).length;
+  const pct = list.length ? Math.round(done / list.length * 100) : 0;
+  $('#prog-txt').textContent = `${done} de ${list.length} clases · ${pct}%`;
+  $('#prog-bar').style.width = pct + '%';
+  $('#prog-wrap').setAttribute('aria-valuenow', pct);
+  const next = list.find((l) => !l.completed);
+  const started = list.some((l) => l.completed || l.position_sec > 5);
+  $('#hello-sub').textContent = !list.length ? 'Pronto estarán aquí tus primeras clases.'
+    : !next ? '¡Has completado todas las clases! Puedes repasarlas cuando quieras.'
+    : started ? 'Sigue donde lo dejaste.' : 'Bienvenido. Empieza por la primera clase.';
+  $('#resume').classList.toggle('hidden', !next);
+  if (next) {
+    $('#resume-lbl').textContent = next.position_sec > 5 ? 'Continuar donde lo dejaste' : (started ? 'Siguiente clase' : 'Empezar el curso');
+    $('#resume-title').textContent = `${next.n}. ${next.title}`;
+    $('#resume').onclick = () => { location.hash = '#/clase/' + next.id; };
+  }
+  $('#home-intro').textContent = settings.intro || '';
+  $('#welcome-card').classList.toggle('hidden', !settings.intro);
+  $('#welcome-card').open = !started;
+  $('#jump').classList.toggle('hidden', me.modules.length < 2);
+  $('#jump').innerHTML = me.modules.map((m, i) => `<a href="#mod-${m.id}" data-jump="${m.id}"><span class="num">${i + 1}</span>${esc(m.title.replace(/^m[óo]dulo\s*\d+\s*[·:.-]\s*/i, ''))}</a>`).join('');
+  $('#modules').innerHTML = me.modules.map((m) => `
+    <section class="module" id="mod-${m.id}">
+      <header><h2>${esc(m.title)}</h2>${m.description ? `<p>${esc(m.description)}</p>` : ''}</header>
+      <div class="lessons">${m.lessons.map((l0) => {
+        const l = flat.find((x) => x.id === l0.id);
+        const kind = !l.has_video ? `${ic('lock')} Próximamente` : isAudio(l) ? `${ic('headphones')} Audio` : `${ic('video')} Vídeo`;
+        const chip = !l.has_video ? '' : l.completed ? `<span class="chip ok">${ic('check')} Vista</span>` : l.position_sec > 5 ? '<span class="chip gold">Empezada</span>' : '';
+        return `<button class="lesson ${l.completed ? 'done' : ''}" data-id="${l.id}" ${l.has_video ? '' : 'disabled'}>
+          <span class="n">${l.completed ? ic('check') : l.n}</span>
+          <span class="t"><b>${esc(l.title)}</b><small>${kind}</small></span>${chip}</button>`;
+      }).join('')}</div>
+    </section>`).join('');
+}
+$('#jump').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-jump]'); if (!a) return;
+  e.preventDefault(); document.getElementById('mod-' + a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('#modules').addEventListener('click', (e) => { const b = e.target.closest('.lesson'); if (b && !b.disabled) location.hash = '#/clase/' + b.dataset.id; });
+
+function openLesson(id) {
+  const l = flat.find((x) => x.id === id && x.has_video);
+  if (!l) { location.hash = '#/'; return; }
+  if (current && current.id !== id) saveProgress();
+  current = l;
+  const list = playable(); const idx = list.indexOf(l);
+  $('#p-title').textContent = l.title;
+  $('#p-meta').innerHTML = `<span>${esc(l.moduleTitle)}</span><span aria-hidden="true">·</span><span class="num">Clase ${idx + 1} de ${list.length}</span>`;
+  $('#p-desc').textContent = l.description || '';
+  updateDoneBtn();
+  const prev = list[idx - 1], next = list[idx + 1];
+  $('#p-prev').disabled = !prev;
+  $('#p-prev').onclick = () => { if (prev) location.hash = '#/clase/' + prev.id; };
+  $('#p-next').disabled = !next;
+  $('#p-next').onclick = () => { if (next) location.hash = '#/clase/' + next.id; };
+  const other = isAudio(l) ? videoEl : audioEl;
+  other.pause(); other.removeAttribute('src'); other.load();
+  media = isAudio(l) ? audioEl : videoEl;
+  videoEl.classList.toggle('hidden', isAudio(l));
+  $('#audio-box').classList.toggle('hidden', !isAudio(l));
+  $('#audio-box').classList.remove('playing');
+  media.src = '/api/video/' + l.id;
+  media.onloadedmetadata = () => { if (l.position_sec > 5 && l.position_sec < media.duration - 10) media.currentTime = l.position_sec; };
+  media.onerror = () => toast('No se pudo cargar la clase. Revisa tu conexión.', true);
+  show('v-player');
+}
+function updateDoneBtn() {
+  const b = $('#p-done');
+  b.innerHTML = current.completed ? `${ic('check')} Clase vista` : `${ic('check')} Marcar como vista`;
+  b.disabled = !!current.completed;
+}
+
+function saveProgress(completed = false) {
+  if (!current) return;
+  const pos = media.currentTime || current.position_sec || 0;
+  if (media.duration && pos / media.duration > 0.9) completed = true;
+  current.position_sec = pos;
+  if (completed) current.completed = 1;
+  lastSave = Date.now();
+  api('/api/progress', { method: 'POST', keepalive: true, body: { lessonId: current.id, position: pos, completed: !!current.completed } })
+    .catch((e) => { if (e.status === 401) location.reload(); });
+  if (completed) updateDoneBtn();
+}
+for (const el of [videoEl, audioEl]) {
+  el.addEventListener('timeupdate', () => { if (el === media && Date.now() - lastSave > 10000) saveProgress(); });
+  el.addEventListener('play', () => { if (el === audioEl) $('#audio-box').classList.add('playing'); });
+  el.addEventListener('pause', () => { if (el === audioEl) $('#audio-box').classList.remove('playing'); if (el === media) saveProgress(); });
+  el.addEventListener('ended', () => { saveProgress(true); toast('¡Clase completada!'); });
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
+$('#p-done').onclick = () => { saveProgress(true); toast('Clase marcada como vista'); };
+
+$('#f-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pin = $('#pin').value;
+  $('#pin-err').textContent = '';
+  if (pin.length !== 6) { $('#pin-err').textContent = 'El PIN tiene 6 números.'; $('#pin').focus(); return; }
+  const btn = e.submitter || $('#f-login button'); btn.disabled = true;
+  try { await api('/api/login', { method: 'POST', body: { pin } }); $('#pin').value = ''; await boot(); }
+  catch (err) { $('#pin-err').textContent = err.message; $('#pin').select(); }
+  finally { btn.disabled = false; }
+});
+$('#pin').addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  $('#pin-err').textContent = '';
+  if (e.target.value.length === 6) $('#f-login').requestSubmit();
+});
+$('#logout').onclick = async () => {
+  if (!confirm('¿Cerrar sesión en este dispositivo? Necesitarás tu PIN para volver a entrar.')) return;
+  await api('/api/logout', { method: 'POST' }).catch(() => {});
+  me = null; history.replaceState(null, '', '/'); boot();
+};
+window.addEventListener('hashchange', () => { if (me) render(); });
+window.addEventListener('pagehide', () => saveProgress());
+boot();
+</script>
+</body>
+</html>

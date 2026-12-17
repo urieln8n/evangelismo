@@ -1,0 +1,22 @@
+name = "evangelismo"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Páginas (alumnos y panel del líder)
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Base de datos: alumnos, pagos, PIN, clases y progreso
+[[d1_databases]]
+binding = "DB"
+database_name = "evangelismo-db"
+database_id = "0c069a5e-0c73-4bfe-b794-37d49852d99d"
+
+# Almacén de vídeos
+[[r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "evangelismo-videos"
+
+# Subdominio público
+routes = [{ pattern = "evangelismo.andresrendon.com", custom_domain = true }]

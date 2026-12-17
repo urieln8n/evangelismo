@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel del líder</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .tabs { display: flex; gap: 4px; background: #ebe4d6; padding: 4px; border-radius: 999px; width: fit-content; margin: 18px 0 22px; }
+  .tabs button { border: 0; background: transparent; font: 600 .92rem Inter, sans-serif; padding: 9px 16px; border-radius: 999px; cursor: pointer; color: var(--muted); touch-action: manipulation; transition: background 150ms, color 150ms; }
+  .tabs button.on { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+  .summary { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 18px; color: var(--muted); font-size: .92rem; }
+  .summary b { color: var(--ink); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .share { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .share code { font: 600 .92rem Inter, sans-serif; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lrow { display: flex; gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .lrow .title { flex: 1; min-width: 180px; }
+  .upbar { height: 6px; margin-top: 6px; }
+  .srow { padding: 14px 0; border-top: 1px solid var(--line); }
+  .srow:first-child { border-top: 0; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  @media (max-width: 620px) {
+    .wrap { padding: 16px 12px 70px; }
+    .tabs { width: 100%; } .tabs button { flex: 1; padding: 8px 6px; font-size: .85rem; }
+    .lrow > .row { width: 100%; }
+    .lrow .btn.sm { flex: 1 1 auto; }
+    .card { padding: 16px; }
+    #f-module { flex-direction: column; align-items: stretch; }
+    [data-module] > .row.between > h2 { flex-basis: 100%; }
+  }
+  .pay { display: flex; justify-content: space-between; gap: 8px; font-size: .86rem; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section id="v-login" class="hidden">
+    <form id="f-admin" class="card stack narrow" style="margin:60px auto 0">
+      <div class="mark lg"><i data-ic="book"></i></div>
+      <h1>Panel del líder</h1>
+      <p class="muted small">Gestiona clases, alumnos y pagos.</p>
+      <div><label for="pw">Contraseña</label><input id="pw" type="password" required autocomplete="current-password"></div>
+      <button class="btn block">Entrar</button>
+    </form>
+  </section>
+
+  <section id="v-panel" class="hidden">
+    <div class="topbar" style="margin-bottom:0">
+      <a class="brand" href="/admin"><span class="mark"><i data-ic="book"></i></span><span id="a-title">Escuela</span></a>
+      <div class="row" style="gap:8px"><a href="/" target="_blank" class="btn ghost sm" aria-label="Ver como alumno"><i data-ic="eye"></i><span class="hide-sm"> Ver como alumno</span></a><button id="a-logout" class="btn ghost sm" aria-label="Salir"><i data-ic="logout"></i></button></div>
+    </div>
+    <div class="card share" style="margin-top:18px">
+      <i data-ic="link"></i>
+      <div class="grow"><div class="small muted">Enlace para los alumnos</div><code id="share-url"></code></div>
+      <button class="btn sm" id="copy-share"><i data-ic="copy"></i> Copiar</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-tab="clases" class="on">Clases</button>
+      <button data-tab="alumnos">Alumnos</button>
+      <button data-tab="portada">Portada</button>
+      <button data-tab="ajustes">Ajustes</button>
+    </div>
+
+    <!-- CLASES -->
+    <div id="t-clases" class="stack">
+      <form id="f-module" class="card row">
+        <input name="title" class="grow" placeholder="Nombre del nuevo módulo (p. ej. Módulo 1 · Fundamentos)" required maxlength="120">
+        <button class="btn"><i data-ic="plus"></i> Crear módulo</button>
+      </form>
+      <p class="small muted">Cada clase puede ser un <b>vídeo</b> o un <b>audio</b> (MP3, M4A de notas de voz, WAV, OGG…) y se puede subir desde el móvil. Para los vídeos, mejor en <b>MP4</b>. Los alumnos solo ven una clase cuando está <b>publicada</b>.</p>
+      <div id="modules" class="stack"></div>
+    </div>
+
+    <!-- ALUMNOS -->
+    <div id="t-alumnos" class="hidden">
+      <div class="summary" id="stats"></div>
+      <details class="card" id="new-student" open>
+        <summary><h2 style="margin:0">Registrar pago y dar acceso</h2></summary>
+        <form id="f-student" class="stack" style="margin-top:16px">
+          <div class="grid2">
+            <div><label>Nombre y apellidos *</label><input name="name" required maxlength="100"></div>
+            <div><label>Teléfono (WhatsApp)</label><input name="phone" inputmode="tel" maxlength="30" placeholder="600 123 456"></div>
+          </div>
+          <div class="grid2">
+            <div><label>Forma de pago</label><select name="method"><option value="bizum">Bizum</option><option value="transferencia">Transferencia</option><option value="efectivo">Efectivo</option><option value="otro">Otro</option></select></div>
+            <div><label>Importe (€)</label><input name="amount" inputmode="decimal" placeholder="30"></div>
+          </div>
+          <div class="grid2">
+            <div><label>Fecha del pago</label><input name="paidAt" type="date"></div>
+            <div><label>Referencia / concepto</label><input name="reference" maxlength="120" placeholder="Opcional"></div>
+          </div>
+          <div><label>Email</label><input name="email" type="email" maxlength="120" placeholder="Opcional"></div>
+          <div><label>Notas</label><textarea name="notes" maxlength="1000" placeholder="Opcional"></textarea></div>
+          <button class="btn">Guardar y generar PIN</button>
+        </form>
+      </details>
+      <div class="card" style="margin-top:18px">
+        <div class="row between"><h2 style="margin:0">Alumnos</h2><input id="search" placeholder="Buscar…" style="max-width:220px"></div>
+        <div id="students" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <!-- PORTADA -->
+    <div id="t-portada" class="hidden stack">
+      <form id="f-intro" class="card stack">
+        <div>
+          <h2>Bienvenida e introducción</h2>
+          <p class="muted small" style="margin-top:4px">Se muestra en la portada a quien aún no es alumno y, dentro de la app, al empezar el curso. Cuenta qué van a aprender y para quién es.</p>
+        </div>
+        <textarea name="intro" maxlength="3000" style="min-height:170px"></textarea>
+        <div class="row"><button class="btn">Guardar bienvenida</button><a href="/" target="_blank" class="btn ghost sm"><i data-ic="eye"></i> Ver portada</a></div>
+      </form>
+      <div class="card stack">
+        <div>
+          <h2>Testimonios</h2>
+          <p class="muted small" style="margin-top:4px">Lo que dicen los alumnos. Aparecen en la portada. Pide permiso antes de publicar el nombre de alguien.</p>
+        </div>
+        <form id="f-test" class="stack" style="background:var(--bg);padding:14px;border-radius:12px">
+          <div class="grid2">
+            <div><label>Nombre *</label><input name="name" required maxlength="80" placeholder="María L."></div>
+            <div><label>Detalle (opcional)</label><input name="role" maxlength="80" placeholder="Alumna del módulo 1"></div>
+          </div>
+          <div><label>Testimonio *</label><textarea name="text" required maxlength="700" placeholder="Qué le ha aportado el curso, en sus palabras."></textarea></div>
+          <button class="btn sm" style="justify-self:start"><i data-ic="plus"></i> Añadir testimonio</button>
+        </form>
+        <div id="tests"></div>
+      </div>
+    </div>
+
+    <!-- AJUSTES -->
+    <div id="t-ajustes" class="hidden">
+      <form id="f-settings" class="card stack">
+        <h2>Datos de la escuela</h2>
+        <div><label>Nombre de la escuela</label><input name="academy_name" maxlength="120"></div>
+        <div><label>Texto de bienvenida</label><textarea name="welcome" maxlength="600"></textarea></div>
+        <div class="grid2">
+          <div><label>Precio (como se muestra)</label><input name="price" maxlength="60" placeholder="30 €"></div>
+          <div><label>WhatsApp del líder (para avisos)</label><input name="whatsapp" maxlength="30" placeholder="34600123456"></div>
+        </div>
+        <div class="grid2">
+          <div><label>Número de Bizum</label><input name="bizum" maxlength="60"></div>
+          <div><label>Titular de la cuenta</label><input name="holder" maxlength="120"></div>
+        </div>
+        <div><label>IBAN para transferencias</label><input name="iban" maxlength="60"></div>
+        <button class="btn">Guardar ajustes</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal-bg hidden"><div class="card modal stack" id="modal-body"></div></div>
+<div id="toast" class="toast"></div>
+<script src="/common.js"></script>
+<script>
+let D = null, uploading = 0;
+const uploadsProgress = {};
+
+function show(id) { for (const s of ['v-login', 'v-panel']) $('#' + s).classList.toggle('hidden', s !== id); }
+async function load() {
+  try { D = await api('/api/admin/overview'); show('v-panel'); renderAll(); }
+  catch (e) { if (e.status === 401) { show('v-login'); $('#pw').focus(); } else toast(e.message, true); }
+}
+async function act(fn, okMsg) {
+  try { await fn(); if (okMsg) toast(okMsg); await load(); }
+  catch (e) { if (e.status === 401) return load(); toast(e.message, true); }
+}
+$('#copy-share').onclick = () => copyText(location.origin, 'Enlace copiado');
+function renderTests() {
+  const f = $('#f-intro');
+  if (document.activeElement !== f.intro) f.intro.value = D.settings.intro || '';
+  const t = D.testimonials || [];
+  $('#tests').innerHTML = t.length ? t.map((q, i) => `<div class="srow" data-test="${q.id}">
+      <div class="row between" style="align-items:flex-start">
+        <div class="grow"><p style="font-family:Fraunces,Georgia,serif">«${esc(q.text)}»</p>
+          <div class="small muted" style="margin-top:6px"><b style="color:var(--ink)">${esc(q.name)}</b>${q.role ? ' · ' + esc(q.role) : ''}
+          ${q.published ? '<span class="chip ok">Visible</span>' : '<span class="chip">Oculto</span>'}</div></div>
+        <div class="row" style="gap:6px">
+          <button class="icon-btn" data-a="t-up" aria-label="Subir testimonio" ${i === 0 ? 'disabled' : ''}>${ic('up')}</button>
+          <button class="icon-btn" data-a="t-down" aria-label="Bajar testimonio" ${i === t.length - 1 ? 'disabled' : ''}>${ic('down')}</button>
+          <button class="btn ghost sm" data-a="t-pub">${q.published ? 'Ocultar' : 'Mostrar'}</button>
+          <button class="btn danger sm" data-a="t-del" aria-label="Borrar testimonio">${ic('trash')}</button>
+        </div>
+      </div></div>`).join('') : '<p class="muted small">Todavía no hay testimonios.</p>';
+}
+$('#f-intro').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const intro = e.target.intro.value;
+  act(() => api('/api/admin/settings', { method: 'PUT', body: { intro } }), 'Bienvenida guardada');
+});
+$('#f-test').addEventListener('submit', (e) => {
+  e.preventDefault(); const f = e.target;
+  const body = { name: f.name.value, role: f.role.value, text: f.text.value };
+  act(async () => { await api('/api/admin/testimonials', { method: 'POST', body }); f.reset(); }, 'Testimonio añadido');
+});
+$('#tests').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-a]'); if (!btn) return;
+  const id = Number(btn.closest('[data-test]').dataset.test);
+  const list = D.testimonials; const i = list.findIndex((x) => x.id === id); const q = list[i];
+  if (btn.dataset.a === 't-up') act(() => swap(list, i, i - 1, '/api/admin/testimonials'));
+  if (btn.dataset.a === 't-down') act(() => swap(list, i, i + 1, '/api/admin/testimonials'));
+  if (btn.dataset.a === 't-pub') act(() => api('/api/admin/testimonials/' + id, { method: 'PUT', body: { published: !q.published } }), q.published ? 'Testimonio oculto' : 'Testimonio visible');
+  if (btn.dataset.a === 't-del' && confirm(`¿Borrar el testimonio de ${q.name}?`)) act(() => api('/api/admin/testimonials/' + id, { method: 'DELETE' }), 'Testimonio borrado');
+});
+
+function renderAll() {
+  $('#share-url').textContent = location.origin.replace(/^https?:\/\//, '');
+  $('#a-title').textContent = D.settings.academy_name || 'Escuela';
+  renderModules(); renderStudents(); renderTests(); renderSettings();
+}
+
+// ---------- pestañas ----------
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of $('#tabs').children) x.classList.toggle('on', x === b);
+  for (const t of ['clases', 'alumnos', 'portada', 'ajustes']) $('#t-' + t).classList.toggle('hidden', t !== b.dataset.tab);
+});
+
+// ---------- clases ----------
+function renderModules() {
+  if (!D.modules.length) { $('#modules').innerHTML = '<div class="card center muted">Crea tu primer módulo arriba y luego añade clases dentro.</div>'; return; }
+  $('#modules').innerHTML = D.modules.map((m, mi) => {
+    const lessons = D.lessons.filter((l) => l.module_id === m.id);
+    return `<div class="card" data-module="${m.id}">
+      <div class="row between">
+        <h2 class="grow" style="margin:0">${esc(m.title)}</h2>
+        <div class="row">
+          <button class="icon-btn" data-a="mod-up" aria-label="Subir módulo" ${mi === 0 ? 'disabled' : ''}>${ic('up')}</button>
+          <button class="icon-btn" data-a="mod-down" aria-label="Bajar módulo" ${mi === D.modules.length - 1 ? 'disabled' : ''}>${ic('down')}</button>
+          <button class="btn ghost sm" data-a="mod-edit">Renombrar</button>
+          <button class="btn danger sm" data-a="mod-del">Borrar</button>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        ${lessons.map((l, li) => lessonRow(l, li, lessons.length)).join('') || '<p class="muted small" style="margin:8px 0">Aún no hay clases en este módulo.</p>'}
+      </div>
+      <form class="row" data-a="add-lesson" style="margin-top:12px">
+        <input name="title" class="grow" placeholder="Título de la nueva clase" required maxlength="160">
+        <button class="btn sm">${ic('plus')} Añadir clase</button>
+      </form>
+    </div>`;
+  }).join('');
+}
+function lessonRow(l, i, n) {
+  const up = uploadsProgress[l.id];
+  const size = l.video_size ? ` · ${l.video_size < 1048576 ? '<1' : (l.video_size / 1048576).toFixed(0)} MB` : '';
+  return `<div class="lrow" data-lesson="${l.id}">
+    <div class="title">
+      <b>${esc(l.title)}</b>
+      <div class="row small" style="margin-top:4px;gap:6px">
+        ${l.has_video ? `<span class="chip ok">${String(l.media_type || '').startsWith('audio/') ? ic('headphones') + ' Audio' : ic('video') + ' Vídeo'}${size}</span>` : '<span class="chip danger">Sin archivo</span>'}
+        ${l.published ? '<span class="chip ok">Publicada</span>' : '<span class="chip">Borrador</span>'}
+      </div>
+      ${up ? `<div class="small muted" style="margin-top:6px">${esc(up.text)}</div><div class="bar upbar"><span style="width:${up.pct}%"></span></div>` : ''}
+    </div>
+    <div class="row" style="gap:6px">
+      <button class="icon-btn" data-a="les-up" aria-label="Subir clase" ${i === 0 ? 'disabled' : ''}>${ic('up')}</button>
+      <button class="icon-btn" data-a="les-down" aria-label="Bajar clase" ${i === n - 1 ? 'disabled' : ''}>${ic('down')}</button>
+      <label class="btn gold sm ${up ? 'hidden' : ''}" style="margin:0">${ic('upload')} ${l.has_video ? 'Cambiar archivo' : 'Subir vídeo o audio'}
+        <input type="file" accept="video/*,audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac,.amr,.mp4,.mov" data-a="upload" hidden></label>
+      ${l.has_video ? `<button class="btn ghost sm" data-a="preview">${ic('eye')} Ver</button>` : ''}
+      <button class="btn ghost sm" data-a="les-pub">${l.published ? 'Ocultar' : 'Publicar'}</button>
+      <button class="btn ghost sm" data-a="les-edit">${ic('pen')} Editar</button>
+      <button class="btn danger sm" data-a="les-del" aria-label="Borrar clase">${ic('trash')}</button>
+    </div>
+  </div>`;
+}
+
+$('#f-module').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const title = e.target.title.value;
+  act(async () => { await api('/api/admin/modules', { method: 'POST', body: { title } }); e.target.reset(); }, 'Módulo creado');
+});
+
+$('#modules').addEventListener('submit', (e) => {
+  if (e.target.dataset.a !== 'add-lesson') return;
+  e.preventDefault();
+  const moduleId = Number(e.target.closest('[data-module]').dataset.module);
+  const title = e.target.title.value;
+  act(() => api('/api/admin/lessons', { method: 'POST', body: { moduleId, title } }), 'Clase añadida');
+});
+
+async function swap(list, i, j, url) {
+  const a = list[i], b = list[j];
+  await Promise.all([
+    api(`${url}/${a.id}`, { method: 'PUT', body: { position: j } }),
+    api(`${url}/${b.id}`, { method: 'PUT', body: { position: i } }),
+  ]);
+  // normaliza el resto
+  await Promise.all(list.map((x, k) => (k !== i && k !== j && x.position !== k) ? api(`${url}/${x.id}`, { method: 'PUT', body: { position: k } }) : null));
+}
+
+$('#modules').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-a]'); if (!btn || btn.tagName === 'FORM' || btn.tagName === 'INPUT') return;
+  const a = btn.dataset.a;
+  const modEl = btn.closest('[data-module]'); const modId = Number(modEl?.dataset.module);
+  const lesEl = btn.closest('[data-lesson]'); const lesId = Number(lesEl?.dataset.lesson);
+  const mod = D.modules.find((m) => m.id === modId);
+  const lesson = D.lessons.find((l) => l.id === lesId);
+  const siblings = D.lessons.filter((l) => l.module_id === modId);
+  const mi = D.modules.indexOf(mod), li = siblings.indexOf(lesson);
+
+  if (a === 'mod-up') act(() => swap(D.modules, mi, mi - 1, '/api/admin/modules'));
+  if (a === 'mod-down') act(() => swap(D.modules, mi, mi + 1, '/api/admin/modules'));
+  if (a === 'mod-edit') { const t = prompt('Nuevo nombre del módulo', mod.title); if (t && t.trim()) act(() => api('/api/admin/modules/' + modId, { method: 'PUT', body: { title: t } }), 'Guardado'); }
+  if (a === 'mod-del' && confirm(`¿Borrar el módulo "${mod.title}" con todas sus clases y vídeos? No se puede deshacer.`)) act(() => api('/api/admin/modules/' + modId, { method: 'DELETE' }), 'Módulo borrado');
+  if (a === 'les-up') act(() => swap(siblings, li, li - 1, '/api/admin/lessons'));
+  if (a === 'les-down') act(() => swap(siblings, li, li + 1, '/api/admin/lessons'));
+  if (a === 'les-pub') {
+    if (!lesson.published && !lesson.has_video && !confirm('Esta clase aún no tiene vídeo ni audio. Los alumnos la verán como "Próximamente". ¿Publicar igualmente?')) return;
+    act(() => api('/api/admin/lessons/' + lesId, { method: 'PUT', body: { published: !lesson.published } }), lesson.published ? 'Clase oculta' : 'Clase publicada');
+  }
+  if (a === 'les-edit') editLesson(lesson);
+  if (a === 'les-del' && confirm(`¿Borrar la clase "${lesson.title}" y su vídeo?`)) act(() => api('/api/admin/lessons/' + lesId, { method: 'DELETE' }), 'Clase borrada');
+  if (a === 'preview') openModal(`<h3>${esc(lesson.title)}</h3>${String(lesson.media_type || '').startsWith('audio/')
+    ? `<audio src="/api/video/${lesId}" controls style="width:100%"></audio>`
+    : `<video src="/api/video/${lesId}" controls playsinline style="width:100%;border-radius:12px;background:#000"></video>`}<button class="btn ghost" data-close>Cerrar</button>`);
+});
+
+$('#modules').addEventListener('change', (e) => {
+  if (e.target.dataset.a !== 'upload' || !e.target.files[0]) return;
+  const lesId = Number(e.target.closest('[data-lesson]').dataset.lesson);
+  startUpload(lesId, e.target.files[0]);
+});
+
+async function startUpload(lessonId, file) {
+  const CHUNK = 10 * 1024 * 1024; // partes pequeñas: mejor con datos móviles
+  const total = Math.max(1, Math.ceil(file.size / CHUNK));
+  const set = (pct, text) => { uploadsProgress[lessonId] = { pct, text }; renderModules(); };
+  uploading++;
+  let wake = null;
+  try { wake = await navigator.wakeLock?.request('screen'); } catch { /* no disponible */ }
+  set(0, `Preparando ${file.name} (${(file.size / 1048576).toFixed(0)} MB)…`);
+  let start;
+  try {
+    start = await api(`/api/admin/lessons/${lessonId}/upload/start`, { method: 'POST', body: { contentType: file.type, fileName: file.name, size: file.size } });
+    const parts = [];
+    for (let i = 0; i < total; i++) {
+      const blob = file.slice(i * CHUNK, Math.min(file.size, (i + 1) * CHUNK));
+      let res, tries = 0;
+      for (;;) {
+        try {
+          res = await api(`/api/admin/upload/part?key=${encodeURIComponent(start.key)}&uploadId=${encodeURIComponent(start.uploadId)}&part=${i + 1}`, { method: 'PUT', body: blob, raw: true });
+          break;
+        } catch (err) { if (++tries >= 4 || err.status === 401) throw err; await sleep(1500 * tries); }
+      }
+      parts.push(res);
+      set(Math.round((i + 1) / total * 100), `Subiendo… ${Math.round((i + 1) / total * 100)}% — no cierres esta página ni bloquees el móvil`);
+    }
+    set(100, 'Terminando…');
+    await api(`/api/admin/lessons/${lessonId}/upload/complete`, { method: 'POST', body: { key: start.key, uploadId: start.uploadId, parts, contentType: file.type, fileName: file.name } });
+    delete uploadsProgress[lessonId]; uploading--; wake?.release().catch(() => {});
+    toast('Archivo subido ✓');
+    await load();
+  } catch (err) {
+    if (start) api('/api/admin/upload/abort', { method: 'POST', body: { key: start.key, uploadId: start.uploadId } }).catch(() => {});
+    delete uploadsProgress[lessonId]; uploading--; wake?.release().catch(() => {});
+    renderModules();
+    toast('Falló la subida: ' + err.message, true);
+  }
+}
+window.addEventListener('beforeunload', (e) => { if (uploading > 0) { e.preventDefault(); e.returnValue = ''; } });
+
+function editLesson(l) {
+  openModal(`<h3>Editar clase</h3>
+    <form id="f-edit" class="stack">
+      <div><label>Título</label><input name="title" value="${esc(l.title)}" required maxlength="160"></div>
+      <div><label>Descripción / apuntes para el alumno</label><textarea name="description" maxlength="4000" style="min-height:140px">${esc(l.description)}</textarea></div>
+      <div class="row"><button class="btn">Guardar</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>
+    </form>`);
+  $('#f-edit').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    closeModal();
+    act(() => api('/api/admin/lessons/' + l.id, { method: 'PUT', body: { title: f.title.value, description: f.description.value } }), 'Clase guardada');
+  });
+}
+
+// ---------- alumnos ----------
+function renderStudents() {
+  const totalLessons = D.lessons.filter((l) => l.published && l.has_video).length;
+  const income = D.payments.reduce((s, p) => s + p.amount_cents, 0);
+  const active = D.students.filter((s) => s.active).length;
+  $('#stats').innerHTML = `
+    <span><b>${active}</b> ${active === 1 ? 'alumno activo' : 'alumnos activos'}</span>
+    <span><b>${euros(income)}</b> cobrados</span>
+    <span><b>${totalLessons}</b> ${totalLessons === 1 ? 'clase publicada' : 'clases publicadas'}</span>`;
+  const q = ($('#search').value || '').toLowerCase();
+  const list = D.students.filter((s) => !q || (s.name + ' ' + s.phone + ' ' + s.email).toLowerCase().includes(q));
+  if (!list.length) { $('#students').innerHTML = `<p class="muted">${D.students.length ? 'Nadie coincide con la búsqueda.' : 'Todavía no hay alumnos. Registra el primer pago arriba.'}</p>`; return; }
+  $('#students').innerHTML = list.map((s) => {
+    const pays = D.payments.filter((p) => p.student_id === s.id);
+    const paid = pays.reduce((a, p) => a + p.amount_cents, 0);
+    const pct = totalLessons ? Math.round(s.completed_count / totalLessons * 100) : 0;
+    return `<div class="srow" data-student="${s.id}">
+      <div class="row between">
+        <div class="grow">
+          <b>${esc(s.name)}</b> ${s.active ? '<span class="chip ok">Activo</span>' : '<span class="chip danger">Pausado</span>'}
+          <div class="small muted">${esc(s.phone || 'Sin teléfono')}${s.email ? ' · ' + esc(s.email) : ''} · Pagado: <b>${euros(paid)}</b> · Último acceso: ${fmtDate(s.last_login)}</div>
+          <div class="row small" style="margin-top:6px"><div class="bar" style="width:140px"><span style="width:${pct}%"></span></div><span class="muted">${s.completed_count}/${totalLessons} clases</span></div>
+        </div>
+      </div>
+      <details style="margin-top:8px">
+        <summary class="small" style="color:var(--accent)">Gestionar alumno</summary>
+        <div class="stack" style="margin-top:10px">
+          <div class="row" style="gap:6px">
+            <button class="btn sm" data-a="pin">${ic('key')} Nuevo PIN</button>
+            <button class="btn ghost sm" data-a="pay">+ Añadir pago</button>
+            <button class="btn ghost sm" data-a="edit">Editar datos</button>
+            <button class="btn ghost sm" data-a="toggle">${s.active ? 'Pausar acceso' : 'Reactivar acceso'}</button>
+            <button class="btn danger sm" data-a="del">Borrar</button>
+          </div>
+          ${s.notes ? `<p class="small muted" style="margin:0">${ic('note')} ${esc(s.notes)}</p>` : ''}
+          <div>${pays.map((p) => `<div class="pay"><span>${fmtDate(p.paid_at)} · ${esc(p.method)}${p.reference ? ' · ' + esc(p.reference) : ''}</span><span><b>${euros(p.amount_cents)}</b> <button class="icon-btn" style="width:26px;height:26px" data-a="pay-del" data-pay="${p.id}" aria-label="Borrar pago">${ic('trash')}</button></span></div>`).join('') || '<p class="small muted">Sin pagos registrados.</p>'}</div>
+        </div>
+      </details>
+    </div>`;
+  }).join('');
+}
+$('#search').addEventListener('input', renderStudents);
+
+function pinMessage(name, pin) {
+  return `¡Hola ${name.split(' ')[0]}! 🙌 Tu pago está confirmado y ya tienes acceso a ${D.settings.academy_name}.\n\nEntra aquí: ${location.origin}\nTu PIN personal: ${pin}\n\nGuárdalo y no lo compartas. ¡Bendiciones!`;
+}
+function showPin(student, pin) {
+  const msg = pinMessage(student.name, pin);
+  const wa = waNumber(student.phone);
+  openModal(`<h2>PIN de ${esc(student.name)}</h2><p class="muted small" style="margin:0">Acceso listo. Envíaselo ahora.</p>
+    <div class="pin-big">${pin}</div>
+    <p class="small muted" style="margin:0">Apúntalo o envíalo ahora: por seguridad no se vuelve a mostrar. Si se pierde, genera uno nuevo.</p>
+    <pre class="msg">${esc(msg)}</pre>
+    <div class="row">
+      ${wa ? `<a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${ic('chat')} Enviar por WhatsApp</a>` : ''}
+      <button class="btn ghost" id="copy-msg">Copiar mensaje</button>
+      <button class="btn ghost" data-close>Hecho</button>
+    </div>`);
+  $('#copy-msg').onclick = () => copyText(msg);
+}
+
+$('#f-student').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target; const btn = e.submitter; btn.disabled = true;
+  const student = { name: f.name.value, phone: f.phone.value, email: f.email.value, notes: f.notes.value,
+    payment: { method: f.method.value, amount: f.amount.value, paidAt: f.paidAt.value, reference: f.reference.value } };
+  try {
+    const r = await api('/api/admin/students', { method: 'POST', body: student });
+    f.reset(); f.paidAt.value = today();
+    await load();
+    showPin(student, r.pin);
+  } catch (err) { toast(err.message, true); }
+  finally { btn.disabled = false; }
+});
+
+$('#students').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-a]'); if (!btn) return;
+  const id = Number(btn.closest('[data-student]').dataset.student);
+  const s = D.students.find((x) => x.id === id);
+  const a = btn.dataset.a;
+  if (a === 'pin') {
+    if (!confirm(`¿Generar un PIN nuevo para ${s.name}? El anterior dejará de funcionar.`)) return;
+    try { const r = await api(`/api/admin/students/${id}/pin`, { method: 'POST' }); showPin(s, r.pin); } catch (err) { toast(err.message, true); }
+  }
+  if (a === 'toggle') act(() => api('/api/admin/students/' + id, { method: 'PUT', body: { active: !s.active } }), s.active ? 'Acceso pausado' : 'Acceso reactivado');
+  if (a === 'del' && confirm(`¿Borrar a ${s.name}, sus pagos y su progreso? No se puede deshacer.`)) act(() => api('/api/admin/students/' + id, { method: 'DELETE' }), 'Alumno borrado');
+  if (a === 'pay-del' && confirm('¿Borrar este pago?')) act(() => api('/api/admin/payments/' + btn.dataset.pay, { method: 'DELETE' }), 'Pago borrado');
+  if (a === 'pay') {
+    openModal(`<h3>Nuevo pago de ${esc(s.name)}</h3>
+      <form id="f-pay" class="stack">
+        <div class="grid2">
+          <div><label>Forma de pago</label><select name="method"><option value="bizum">Bizum</option><option value="transferencia">Transferencia</option><option value="efectivo">Efectivo</option><option value="otro">Otro</option></select></div>
+          <div><label>Importe (€)</label><input name="amount" inputmode="decimal" required></div>
+        </div>
+        <div class="grid2">
+          <div><label>Fecha</label><input name="paidAt" type="date" value="${today()}"></div>
+          <div><label>Referencia</label><input name="reference" maxlength="120"></div>
+        </div>
+        <div class="row"><button class="btn">Guardar pago</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>
+      </form>`);
+    $('#f-pay').addEventListener('submit', (ev) => {
+      ev.preventDefault(); const f = ev.target;
+      const body = { method: f.method.value, amount: f.amount.value, paidAt: f.paidAt.value, reference: f.reference.value };
+      closeModal();
+      act(() => api(`/api/admin/students/${id}/payments`, { method: 'POST', body }), 'Pago guardado');
+    });
+  }
+  if (a === 'edit') {
+    openModal(`<h3>Editar alumno</h3>
+      <form id="f-es" class="stack">
+        <div><label>Nombre</label><input name="name" value="${esc(s.name)}" required maxlength="100"></div>
+        <div class="grid2"><div><label>Teléfono</label><input name="phone" value="${esc(s.phone)}" maxlength="30"></div>
+        <div><label>Email</label><input name="email" value="${esc(s.email)}" maxlength="120"></div></div>
+        <div><label>Notas</label><textarea name="notes" maxlength="1000">${esc(s.notes)}</textarea></div>
+        <div class="row"><button class="btn">Guardar</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>
+      </form>`);
+    $('#f-es').addEventListener('submit', (ev) => {
+      ev.preventDefault(); const f = ev.target;
+      const body = { name: f.name.value, phone: f.phone.value, email: f.email.value, notes: f.notes.value };
+      closeModal();
+      act(() => api('/api/admin/students/' + id, { method: 'PUT', body }), 'Datos guardados');
+    });
+  }
+});
+
+// ---------- ajustes ----------
+function renderSettings() {
+  const f = $('#f-settings');
+  for (const [k, v] of Object.entries(D.settings)) if (f[k] && document.activeElement !== f[k]) f[k].value = v;
+}
+$('#f-settings').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(e.target));
+  act(() => api('/api/admin/settings', { method: 'PUT', body }), 'Ajustes guardados');
+});
+
+// ---------- modal y sesión ----------
+function openModal(html) { $('#modal-body').innerHTML = html; $('#modal').classList.remove('hidden'); }
+function closeModal() { $('#modal').classList.add('hidden'); $('#modal-body').innerHTML = ''; }
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+$('#f-admin').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try { await api('/api/admin/login', { method: 'POST', body: { password: $('#pw').value } }); $('#pw').value = ''; load(); }
+  catch (err) { toast(err.message, true); }
+});
+$('#a-logout').onclick = async () => { await api('/api/admin/logout', { method: 'POST' }).catch(() => {}); show('v-login'); };
+$('#f-student').paidAt.value = today();
+load();
+</script>
+</body>
+</html>
