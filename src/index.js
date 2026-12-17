@@ -6,7 +6,8 @@ const ADMIN_SESSION_SEC = 60 * 60 * 12; // 12 horas
 const MAX_ATTEMPTS = 8;
 const MAX_DEVICES = 3; // dispositivos a la vez por PIN
 const WINDOW_MS = 15 * 60 * 1000;
-const SETTING_KEYS = ['academy_name', 'welcome', 'intro', 'price', 'bizum', 'iban', 'holder', 'whatsapp'];
+const SETTING_KEYS = ['academy_name', 'welcome', 'intro', 'learn', 'audience', 'teacher', 'faq', 'price', 'bizum', 'iban', 'holder', 'whatsapp'];
+const LONG_KEYS = ['intro', 'learn', 'audience', 'teacher', 'faq'];
 const PAY_METHODS = ['bizum', 'transferencia', 'efectivo', 'otro'];
 // Tipos de archivo admitidos (vídeo y audio). Algunos móviles no envían el tipo, así que se deduce de la extensión.
 const EXT_TYPES = {
@@ -344,7 +345,7 @@ async function adminRoute(req, env, url, pathname, method) {
   if (pathname === '/api/admin/settings' && method === 'PUT') {
     const b = await body(req);
     const stmts = SETTING_KEYS.filter((k) => k in b).map((k) =>
-      DB.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value').bind(k, str(b[k], k === 'intro' ? 3000 : 600)));
+      DB.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value').bind(k, str(b[k], LONG_KEYS.includes(k) ? 4000 : 600)));
     if (stmts.length) await DB.batch(stmts);
     return json({ ok: true });
   }

@@ -112,11 +112,15 @@
     <div id="t-portada" class="hidden stack">
       <form id="f-intro" class="card stack">
         <div>
-          <h2>Bienvenida e introducción</h2>
+          <h2>Portada de la escuela</h2>
           <p class="muted small" style="margin-top:4px">Se muestra en la portada a quien aún no es alumno y, dentro de la app, al empezar el curso. Cuenta qué van a aprender y para quién es.</p>
         </div>
-        <textarea name="intro" maxlength="3000" style="min-height:170px"></textarea>
-        <div class="row"><button class="btn">Guardar bienvenida</button><a href="/" target="_blank" class="btn ghost sm"><i data-ic="eye"></i> Ver portada</a></div>
+        <textarea name="intro" maxlength="4000" style="min-height:150px"></textarea>
+        <div><label>Qué vas a aprender</label><textarea name="learn" maxlength="4000" style="min-height:130px"></textarea><div class="hint">Una idea por línea. Cada línea sale con un check.</div></div>
+        <div><label>Para quién es</label><textarea name="audience" maxlength="4000"></textarea><div class="hint">Una idea por línea.</div></div>
+        <div><label>Quién imparte el curso</label><textarea name="teacher" maxlength="4000" placeholder="Nombre, ministerio y unas líneas sobre su experiencia. Si lo dejas vacío, no se muestra."></textarea></div>
+        <div><label>Preguntas frecuentes</label><textarea name="faq" maxlength="4000" style="min-height:170px"></textarea><div class="hint">La pregunta en una línea y la respuesta debajo. Deja una línea en blanco entre pregunta y pregunta.</div></div>
+        <div class="row"><button class="btn">Guardar portada</button><a href="/" target="_blank" class="btn ghost sm"><i data-ic="eye"></i> Ver portada</a></div>
       </form>
       <div class="card stack">
         <div>
@@ -175,7 +179,7 @@ async function act(fn, okMsg) {
 $('#copy-share').onclick = () => copyText(location.origin, 'Enlace copiado');
 function renderTests() {
   const f = $('#f-intro');
-  if (document.activeElement !== f.intro) f.intro.value = D.settings.intro || '';
+  for (const k of ['intro', 'learn', 'audience', 'teacher', 'faq']) if (document.activeElement !== f[k]) f[k].value = D.settings[k] || '';
   const t = D.testimonials || [];
   $('#tests').innerHTML = t.length ? t.map((q, i) => `<div class="srow" data-test="${q.id}">
       <div class="row between" style="align-items:flex-start">
@@ -192,8 +196,9 @@ function renderTests() {
 }
 $('#f-intro').addEventListener('submit', (e) => {
   e.preventDefault();
-  const intro = e.target.intro.value;
-  act(() => api('/api/admin/settings', { method: 'PUT', body: { intro } }), 'Bienvenida guardada');
+  const f = e.target; const body = {};
+  for (const k of ['intro', 'learn', 'audience', 'teacher', 'faq']) body[k] = f[k].value;
+  act(() => api('/api/admin/settings', { method: 'PUT', body }), 'Portada guardada');
 });
 $('#f-test').addEventListener('submit', (e) => {
   e.preventDefault(); const f = e.target;

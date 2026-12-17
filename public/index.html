@@ -40,6 +40,25 @@
   .toc ol li { display: flex; gap: 10px; align-items: baseline; color: var(--ink-2); font-size: .94rem; }
   .toc ol li .k { color: var(--muted); flex: none; display: inline-flex; }
   .toc ol li .k .i { width: 15px; height: 15px; }
+  .hero-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .checks, .dots { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+  .checks li, .dots li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); }
+  .checks li .ck { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; margin-top: 1px; }
+  .checks li .ck .i { width: 14px; height: 14px; stroke-width: 3; }
+  .dots li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; margin-top: .55em; }
+  .steps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+  .steps li { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .steps .sn { width: 32px; height: 32px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
+  .steps b { display: block; }
+  .steps p { color: var(--muted); font-size: .92rem; margin-top: 2px; }
+  .teacher p { white-space: pre-line; color: var(--ink-2); }
+  .faq { display: grid; gap: 8px; margin-top: 12px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; }
+  .faq summary { cursor: pointer; font-weight: 600; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .i { transition: transform 200ms var(--ease); flex: none; color: var(--muted); }
+  .faq details[open] summary .i { transform: rotate(180deg); }
+  .faq details p { color: var(--ink-2); padding-bottom: 14px; margin-top: -4px; }
   .quotes { display: grid; gap: 12px; margin-top: 6px; }
   .quote { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; position: relative; }
   .quote p { font-family: Fraunces, Georgia, serif; font-size: 1.04rem; line-height: 1.5; color: var(--ink); }
@@ -117,6 +136,10 @@
         <h1 data-s="academy_name">Escuela de Evangelismo</h1>
         <p data-s="welcome"></p>
         <div class="facts" id="facts"></div>
+        <div class="hero-cta">
+          <a href="#apuntate" class="btn gold">Quiero apuntarme</a>
+          <a href="#indice" class="btn ghost">Ver el temario</a>
+        </div>
       </div>
       <form id="f-login" class="card stack" autocomplete="off" novalidate>
         <div>
@@ -134,15 +157,44 @@
       <p class="intro" id="intro"></p>
     </section>
 
+    <section class="land-sec narrow hidden" id="aprender" aria-labelledby="t-learn">
+      <h2 id="t-learn">Qué vas a aprender</h2>
+      <ul class="checks" id="learn"></ul>
+    </section>
+
+    <section class="land-sec narrow hidden" id="para-quien" aria-labelledby="t-aud">
+      <h2 id="t-aud">Para quién es</h2>
+      <ul class="dots" id="audience"></ul>
+    </section>
+
     <section class="land-sec narrow" id="indice" aria-labelledby="t-ind">
-      <h2 id="t-ind">Qué vas a encontrar dentro</h2>
+      <h2 id="t-ind">Temario del curso</h2>
       <p class="muted small" id="ind-sum"></p>
       <ol class="toc" id="toc"></ol>
+    </section>
+
+    <section class="land-sec narrow" id="como" aria-labelledby="t-como">
+      <h2 id="t-como">Cómo funciona</h2>
+      <ol class="steps">
+        <li><span class="sn">1</span><div><b>Te apuntas</b><p>Pagas por Bizum o transferencia y nos avisas por WhatsApp.</p></div></li>
+        <li><span class="sn">2</span><div><b>Recibes tu PIN</b><p>Te enviamos tu código personal de 6 números para entrar.</p></div></li>
+        <li><span class="sn">3</span><div><b>Aprendes a tu ritmo</b><p>Clases en vídeo y audio con apuntes, desde el móvil o el ordenador. La app recuerda por dónde vas.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="land-sec narrow hidden" id="profesor" aria-labelledby="t-teach">
+      <h2 id="t-teach">Quién imparte el curso</h2>
+      <div class="card teacher"><p id="teacher"></p></div>
     </section>
 
     <section class="land-sec narrow hidden" id="testimonios" aria-labelledby="t-test">
       <h2 id="t-test">Testimonios</h2>
       <div class="quotes" id="quotes"></div>
+    </section>
+
+    <section class="land-sec narrow hidden" id="faq-sec" aria-labelledby="t-faq">
+      <h2 id="t-faq">Preguntas frecuentes</h2>
+      <div class="faq" id="faq"></div>
     </section>
 
     <section class="card stack narrow land-sec" id="apuntate" aria-labelledby="pay-title" style="margin-top:34px">
@@ -279,6 +331,17 @@ function renderLanding(home) {
       ${m.description ? `<p class="muted small" style="margin-top:4px">${esc(m.description)}</p>` : ''}
       <ol>${m.lessons.map((l) => `<li><span class="k">${kindLabel(l)}</span><span><span class="num">${++n}.</span> ${esc(l.title)}${l.has_video ? '' : ' <span class="muted small">(próximamente)</span>'}</span></li>`).join('')}</ol>
     </li>`).join('');
+  const lines = (k) => String(settings[k] || '').split('\n').map((x) => x.trim()).filter(Boolean);
+  const learn = lines('learn'), aud = lines('audience');
+  $('#aprender').classList.toggle('hidden', !learn.length);
+  $('#learn').innerHTML = learn.map((x) => `<li><span class="ck">${ic('check')}</span><span>${esc(x)}</span></li>`).join('');
+  $('#para-quien').classList.toggle('hidden', !aud.length);
+  $('#audience').innerHTML = aud.map((x) => `<li>${esc(x)}</li>`).join('');
+  $('#teacher').textContent = settings.teacher || '';
+  $('#profesor').classList.toggle('hidden', !String(settings.teacher || '').trim());
+  const faqs = String(settings.faq || '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).map((b) => { const [q, ...a] = b.split('\n'); return { q: q.trim(), a: a.join('\n').trim() }; }).filter((f) => f.q);
+  $('#faq-sec').classList.toggle('hidden', !faqs.length);
+  $('#faq').innerHTML = faqs.map((f) => `<details><summary>${esc(f.q)} ${ic('down')}</summary><p>${esc(f.a)}</p></details>`).join('');
   const t = home.testimonials || [];
   $('#testimonios').classList.toggle('hidden', !t.length);
   $('#quotes').innerHTML = t.map((q) => `<figure class="quote" style="margin:0"><p>${esc(q.text)}</p>

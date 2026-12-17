@@ -91,6 +91,26 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
   ('intro', 'Este curso es para ti si quieres aprender a compartir tu fe con claridad, amor y valentía.
 
 En cada módulo encontrarás clases en vídeo y audio, con apuntes para repasar. Puedes verlas a tu ritmo, desde el móvil o el ordenador, y la app recuerda por dónde vas.'),
+  ('learn', 'Qué es el Evangelio y cómo explicarlo con sencillez
+Cómo contar tu testimonio en pocos minutos
+Cómo empezar una conversación sobre la fe sin miedo
+Cómo responder a las preguntas más comunes
+Cómo acompañar a una persona después de aceptar a Cristo'),
+  ('audience', 'Creyentes que quieren compartir su fe y no saben por dónde empezar
+Líderes y equipos de evangelismo de la iglesia
+Quien busca formarse con un método claro, práctico y bíblico'),
+  ('teacher', ''),
+  ('faq', '¿Cuánto tiempo tengo para ver las clases?
+Las clases quedan guardadas y puedes verlas a tu ritmo, cuando quieras.
+
+¿Puedo verlas desde el móvil?
+Sí. Funciona en el móvil, la tablet y el ordenador, y se puede instalar como una app.
+
+¿Cómo recibo mi PIN?
+Cuando se confirme tu pago, te lo enviamos por WhatsApp.
+
+¿Puedo compartir mi PIN?
+El PIN es personal y funciona como máximo en 3 dispositivos a la vez.'),
   ('price', '30 €'),
   ('bizum', '600 000 000'),
   ('iban', 'ES00 0000 0000 0000 0000 0000'),
