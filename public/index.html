@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escuela de Evangelismo</title>
 <meta name="description" content="Clases en vídeo y audio para aprender a compartir el Evangelio.">
-<meta name="theme-color" content="#f6f2ea">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#131210">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,11 +14,64 @@
 <meta name="apple-mobile-web-app-title" content="Evangelismo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <style>
+  /* Tema oscuro premium (estilo Hoy Sí) para la parte del alumno */
+  :root { --bg:#131210; --card:#1D1C19; --card2:#2B2A26; --ink:#F5F1E8; --ink-2:rgba(245,241,232,.80); --muted:rgba(245,241,232,.60);
+    --line:rgba(245,241,232,.10); --line-2:rgba(245,241,232,.18); --accent:#FFC233; --accent-hover:#FFD166; --accent-ink:#131210;
+    --accent-soft:rgba(255,194,51,.14); --gold:#FFC233; --gold-soft:rgba(255,194,51,.14); --gold-ink:#FFC233;
+    --danger:#ff8a7a; --danger-soft:rgba(255,138,122,.14); --shadow:none; --shadow-lift:0 20px 44px -22px rgba(0,0,0,.7); --radius:24px; }
+  body { background: var(--bg); }
+  h1, h2, h3, .brand { font-family: 'Bricolage Grotesque', Inter, system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  h2 { font-size: 1.5rem; }
+  ::selection { background: rgba(255,194,51,.35); color: var(--ink); }
+  .card { background: var(--card); border-color: var(--line); }
+  input, textarea, select { background: var(--card2); color: var(--ink); border-color: var(--line-2); }
+  input:focus { box-shadow: 0 0 0 3px rgba(255,194,51,.22); }
+  input::placeholder { color: rgba(245,241,232,.35); }
+  .icon-btn { background: var(--card2); color: var(--ink); border-color: var(--line-2); }
+  .chip { background: var(--card2); color: var(--ink-2); }
+  .chip.ok { background: rgba(255,194,51,.16); color: var(--accent); }
+  .bar { background: var(--card2); }
+  .btn.ghost { color: var(--ink); border-color: var(--line-2); }
+  .btn.gold { background: var(--accent); color: var(--accent-ink); }
+  @media (hover: hover) and (pointer: fine) { .btn.ghost:hover:not(:disabled) { background: var(--card2); } .btn.gold:hover:not(:disabled), .btn:hover:not(:disabled) { background: var(--accent-hover); } .btn.ghost:hover:not(:disabled) { background: var(--card2); } }
+  .mark { background: var(--accent); color: var(--accent-ink); }
+  .toast { background: var(--card2); color: var(--ink); border: 1px solid var(--line-2); }
+  .toast.error { background: #5a2018; }
+  a { color: var(--accent); }
+  .spinner { border-color: var(--card2); border-top-color: var(--accent); }
+
+  /* Hero con foto según la hora */
+  .hero { position: relative; overflow: hidden; border-radius: 28px; isolation: isolate; color: #fff; padding: 26px 22px 22px; min-height: 340px; }
+  .hero .ph { position: absolute; inset: 0; z-index: -2; background: var(--heroimg, #1D1C19) center 60%/cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,9,8,.35), rgba(10,9,8,.5) 45%, rgba(10,9,8,.9)); }
+  .hero .tag { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.8); letter-spacing: .02em; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 3rem); margin-top: 6px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+  .hero-main { display: flex; align-items: center; gap: 18px; margin-top: 22px; }
+  .ring { position: relative; width: 118px; height: 118px; flex: none; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 9; }
+  .ring .trk { stroke: rgba(255,255,255,.16); }
+  .ring .val { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease); }
+  .ring .lbl { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; line-height: 1; }
+  .ring .lbl b { font: 800 2.1rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; display: block; }
+  .ring .lbl small { font-size: .72rem; color: rgba(255,255,255,.75); font-weight: 600; display: block; margin-top: 3px; }
+  .verdict { font-size: 1.02rem; line-height: 1.4; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+  .verdict b { display: block; font: 800 1.2rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; margin-bottom: 4px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .pill { font-size: .8rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; color: #fff; display: inline-flex; gap: 6px; align-items: center;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+  .pill .i { width: 14px; height: 14px; }
+  .hero .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; justify-content: flex-start; }
+  .hero-sub { margin-top: 16px; color: rgba(255,255,255,.82); font-size: .95rem; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+  .hero-sub:empty { display: none; }
+  .btn.glass { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  @media (prefers-reduced-transparency: reduce) { .pill, .btn.glass { background: #1D1C19; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
   /* Entrada */
-  .login-head { text-align: center; padding: 34px 0 22px; }
+  .login-head { display:none; text-align: center; padding: 34px 0 22px; }
   .login-head .mark { margin: 0 auto 18px; }
   .login-head p { color: var(--muted); margin-top: 10px; max-width: 34ch; margin-inline: auto; }
   .pay-line { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: center; }
@@ -43,7 +96,7 @@
   .hero-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
   .checks, .dots { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
   .checks li, .dots li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); }
-  .checks li .ck { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; margin-top: 1px; }
+  .checks li .ck { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; margin-top: 1px; }
   .checks li .ck .i { width: 14px; height: 14px; stroke-width: 3; }
   .dots li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; margin-top: .55em; }
   .steps { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
@@ -61,7 +114,7 @@
   .faq details p { color: var(--ink-2); padding-bottom: 14px; margin-top: -4px; }
   .quotes { display: grid; gap: 12px; margin-top: 6px; }
   .quote { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; position: relative; }
-  .quote p { font-family: Fraunces, Georgia, serif; font-size: 1.04rem; line-height: 1.5; color: var(--ink); }
+  .quote p { font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 500; font-size: 1.04rem; line-height: 1.5; color: var(--ink); }
   .quote p::before { content: '«'; color: var(--gold); margin-right: 2px; }
   .quote p::after { content: '»'; color: var(--gold); margin-left: 2px; }
   .quote footer { margin-top: 10px; font-size: .86rem; color: var(--muted); }
@@ -81,7 +134,7 @@
   .resume:active { transform: scale(.985); }
   .resume .play { width: 48px; height: 48px; border-radius: 50%; background: var(--gold-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
   .resume .play .i { width: 20px; height: 20px; margin-left: 3px; }
-  .resume small { display: block; color: #cfe0d6; font-size: .8rem; font-weight: 500; }
+  .resume small { display: block; color: rgba(19,18,16,.7); font-size: .8rem; font-weight: 500; }
   .resume b { display: block; font-size: 1.05rem; margin-top: 2px; }
   .progress { margin-top: 18px; }
   .progress .row { font-size: .88rem; }
@@ -96,8 +149,8 @@
   .lesson:disabled { cursor: default; background: transparent; border-style: dashed; }
   .lesson .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem;
     background: var(--accent-soft); color: var(--accent); flex: none; font-variant-numeric: tabular-nums; }
-  .lesson.done .n { background: var(--accent); color: #fff; }
-  .lesson:disabled .n { background: #eee8dc; color: var(--muted); }
+  .lesson.done .n { background: var(--accent); color: var(--accent-ink); }
+  .lesson:disabled .n { background: var(--card2); color: var(--muted); }
   .lesson .t { flex: 1; min-width: 0; }
   .lesson .t b { display: block; font-weight: 600; line-height: 1.35; }
   .lesson .t small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .8rem; margin-top: 2px; }
@@ -107,14 +160,14 @@
   /* Reproductor */
   .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; color: var(--ink-2); padding: 8px 0; margin-bottom: 10px; }
   video { width: 100%; border-radius: var(--radius); background: #000; aspect-ratio: 16/9; display: block; box-shadow: var(--shadow-lift); }
-  .audio-card { border-radius: var(--radius); padding: 34px 22px 24px; background: radial-gradient(120% 90% at 20% 0%, #3d7259 0%, #2f5a45 45%, #1f3d2f 100%);
+  .audio-card { border-radius: var(--radius); padding: 34px 22px 24px; background: radial-gradient(120% 90% at 20% 0%, #3a3122 0%, #221f19 50%, #161411 100%); border: 1px solid var(--line);
     color: #fff; box-shadow: var(--shadow-lift); text-align: center; }
   .audio-card .disc { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; background: rgba(246,234,214,.12); border: 1px solid rgba(246,234,214,.25);
     display: grid; place-items: center; color: var(--gold-soft); }
   .audio-card .disc .i { width: 38px; height: 38px; stroke-width: 1.6; }
   .audio-card.playing .disc { animation: breathe 2.4s ease-in-out infinite; }
   @keyframes breathe { 50% { transform: scale(1.06); background: rgba(246,234,214,.2); } }
-  .audio-card .lbl { color: #cfe0d6; font-size: .85rem; }
+  .audio-card .lbl { color: var(--muted); font-size: .85rem; }
   .audio-card audio { width: 100%; margin-top: 18px; }
   .lesson-info { margin-top: 20px; }
   .lesson-info .meta { color: var(--muted); font-size: .88rem; margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -131,16 +184,22 @@
   <!-- Portada pública: entrada con PIN, bienvenida, índice y testimonios -->
   <section id="v-login" class="hidden">
     <div class="narrow">
-      <div class="login-head">
-        <div class="mark lg"><i data-ic="book"></i></div>
+      <section class="hero" style="margin-top:6px">
+        <div class="ph"></div>
+        <div class="tag">Formación online · vídeo y audio</div>
         <h1 data-s="academy_name">Escuela de Evangelismo</h1>
-        <p data-s="welcome"></p>
-        <div class="facts" id="facts"></div>
-        <div class="hero-cta">
-          <a href="#apuntate" class="btn gold">Quiero apuntarme</a>
-          <a href="#indice" class="btn ghost">Ver el temario</a>
+        <div class="hero-main">
+          <div class="ring" id="land-ring"></div>
+          <p class="verdict"><b>Aprende a compartir tu fe</b>A tu ritmo, desde el móvil o el ordenador.</p>
         </div>
-      </div>
+        <p class="hero-sub" data-s="welcome"></p>
+        <div class="pills" id="facts"></div>
+        <div class="hero-cta">
+          <a href="#apuntate" class="btn">Quiero apuntarme</a>
+          <a href="#indice" class="btn glass">Ver el temario</a>
+        </div>
+      </section>
+      <div style="height:16px"></div>
       <form id="f-login" class="card stack" autocomplete="off" novalidate>
         <div>
           <label for="pin">¿Ya eres alumno? Entra con tu PIN</label>
@@ -217,23 +276,21 @@
       <a class="brand" href="#/"><span class="mark"><i data-ic="book"></i></span><span data-s="academy_name"></span></a>
       <button id="logout" class="btn ghost sm"><i data-ic="logout"></i> Salir</button>
     </div>
-    <div class="hello">
-      <h1 id="hello">Hola</h1>
-      <p id="hello-sub"></p>
-    </div>
-    <button id="resume" class="resume hidden" type="button">
-      <span class="play"><i data-ic="play" class="fill"></i></span>
-      <span class="grow"><small id="resume-lbl">Continuar</small><b id="resume-title"></b></span>
-      <i data-ic="right"></i>
-    </button>
+    <section class="hero">
+      <div class="ph"></div>
+      <div class="tag" id="hello-tag">Tu curso</div>
+      <h1 id="hello" style="font-size:clamp(1.8rem,7vw,2.5rem)">Hola</h1>
+      <div class="hero-main">
+        <div class="ring" id="home-ring"></div>
+        <p class="verdict" id="hello-sub"></p>
+      </div>
+      <div class="pills" id="home-pills"></div>
+      <button id="resume" class="btn hidden" type="button" style="margin-top:20px"><i data-ic="play" class="fill"></i> <span id="resume-title">Continuar</span></button>
+    </section>
     <details class="card welcome-card" id="welcome-card">
       <summary style="cursor:pointer;font-weight:600">Bienvenida al curso</summary>
       <p id="home-intro" style="margin-top:10px"></p>
     </details>
-    <div class="progress">
-      <div class="row between"><b>Tu avance</b><span id="prog-txt" class="muted num"></span></div>
-      <div class="bar" style="margin-top:8px" role="progressbar" aria-label="Avance del curso" id="prog-wrap"><span id="prog-bar" style="width:0"></span></div>
-    </div>
     <nav class="jump" id="jump" aria-label="Índice de módulos"></nav>
     <div id="modules"></div>
   </section>
@@ -308,6 +365,17 @@ async function boot() {
   }
 }
 
+function ring(el, pct, big, small) {
+  const r = 52, c = 2 * Math.PI * r;
+  el.innerHTML = `<svg viewBox="0 0 118 118" aria-hidden="true"><circle class="trk" cx="59" cy="59" r="${r}"/><circle class="val" cx="59" cy="59" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c}"/></svg><div class="lbl"><span><b>${big}</b><small>${small}</small></span></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { el.querySelector('.val').style.strokeDashoffset = c * (1 - Math.max(0, Math.min(1, pct))); }));
+}
+(function heroByHour() {
+  const h = new Date().getHours();
+  const img = h >= 6 && h < 14 ? 'manana' : h >= 14 && h < 20 ? 'tarde' : 'noche';
+  document.documentElement.style.setProperty('--heroimg', `url(/img/hero-${img}.jpg)`);
+})();
+function greeting() { const h = new Date().getHours(); return h >= 6 && h < 14 ? 'Buenos días' : h >= 14 && h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
 function kindLabel(l) {
   return !l.has_video ? `${ic('lock')}` : String(l.media_type || '').startsWith('audio/') ? ic('headphones') : ic('video');
 }
@@ -318,11 +386,12 @@ function renderLanding(home) {
   const total = mods.reduce((a, m) => a + m.lessons.length, 0);
   const vids = mods.reduce((a, m) => a + m.lessons.filter((l) => l.has_video && !String(l.media_type || '').startsWith('audio/')).length, 0);
   const auds = mods.reduce((a, m) => a + m.lessons.filter((l) => String(l.media_type || '').startsWith('audio/')).length, 0);
-  $('#facts').innerHTML = total ? [
-    `<span class="chip">${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'}</span>`,
-    `<span class="chip">${total} ${total === 1 ? 'clase' : 'clases'}</span>`,
-    vids ? `<span class="chip">${ic('video')} Vídeo</span>` : '', auds ? `<span class="chip">${ic('headphones')} Audio</span>` : '',
-  ].join('') : '';
+  $('#facts').innerHTML = [
+    total ? `<span class="pill">${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'}</span>` : '',
+    vids ? `<span class="pill">${ic('video')} Vídeo</span>` : '', auds ? `<span class="pill">${ic('headphones')} Audio</span>` : '',
+    '<span class="pill">A tu ritmo</span>', settings.price ? `<span class="pill">${esc(settings.price)}</span>` : '',
+  ].join('');
+  ring($('#land-ring'), total ? 1 : 0, total || '—', total === 1 ? 'clase' : 'clases');
   $('#indice').classList.toggle('hidden', !mods.length);
   $('#ind-sum').textContent = `${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'} y ${total} ${total === 1 ? 'clase' : 'clases'}. Las clases se desbloquean con tu PIN.`;
   let n = 0;
@@ -359,22 +428,22 @@ function render() {
 
 function renderHome() {
   const first = me.student.name.trim().split(/\s+/)[0];
-  $('#hello').textContent = `Hola, ${first}`;
+  $('#hello').textContent = `${greeting()}, ${first}`;
+  $('#hello-tag').textContent = settings.academy_name || 'Tu curso';
   const list = playable();
   const done = list.filter((l) => l.completed).length;
   const pct = list.length ? Math.round(done / list.length * 100) : 0;
-  $('#prog-txt').textContent = `${done} de ${list.length} clases · ${pct}%`;
-  $('#prog-bar').style.width = pct + '%';
-  $('#prog-wrap').setAttribute('aria-valuenow', pct);
+  ring($('#home-ring'), list.length ? done / list.length : 0, pct + '%', 'completado');
+  $('#home-pills').innerHTML = `<span class="pill">${done} de ${list.length} clases</span><span class="pill">${me.modules.length} ${me.modules.length === 1 ? 'módulo' : 'módulos'}</span>`;
   const next = list.find((l) => !l.completed);
   const started = list.some((l) => l.completed || l.position_sec > 5);
-  $('#hello-sub').textContent = !list.length ? 'Pronto estarán aquí tus primeras clases.'
-    : !next ? '¡Has completado todas las clases! Puedes repasarlas cuando quieras.'
-    : started ? 'Sigue donde lo dejaste.' : 'Bienvenido. Empieza por la primera clase.';
+  const vt = !list.length ? ['Muy pronto', 'Tus primeras clases estarán aquí en breve.']
+    : !next ? ['¡Curso completado!', 'Puedes repasar las clases cuando quieras.']
+    : started ? ['Vas en camino', `Lo siguiente: ${next.title}.`] : ['Bienvenido', 'Empieza por la primera clase, a tu ritmo.'];
+  $('#hello-sub').innerHTML = `<b>${esc(vt[0])}</b>${esc(vt[1])}`;
   $('#resume').classList.toggle('hidden', !next);
   if (next) {
-    $('#resume-lbl').textContent = next.position_sec > 5 ? 'Continuar donde lo dejaste' : (started ? 'Siguiente clase' : 'Empezar el curso');
-    $('#resume-title').textContent = `${next.n}. ${next.title}`;
+    $('#resume-title').textContent = next.position_sec > 5 ? 'Continuar donde lo dejaste' : (started ? 'Siguiente clase' : 'Empezar el curso');
     $('#resume').onclick = () => { location.hash = '#/clase/' + next.id; };
   }
   $('#home-intro').textContent = settings.intro || '';
